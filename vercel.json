@@ -1,5 +1,9 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "framework": null
+  "framework": null,
+  "rewrites": [
+    { "source": "/npl-erp-internal", "destination": "https://npl-erp.vercel.app/npl-erp-internal" },
+    { "source": "/npl-erp-internal/:path*", "destination": "https://npl-erp.vercel.app/npl-erp-internal/:path*" }
+  ]
 }
