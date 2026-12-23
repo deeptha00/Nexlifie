@@ -173,4 +173,12 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Legal -->
+  <url>
+    <loc>https://nexlifie.com/privacy-policy</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
 </urlset>

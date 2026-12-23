@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X, CheckCircle2, AlertCircle, UploadCloud, FileText, Loader2 } from 'lucide-react';
 import { submitApplication, isValidResumeFile, RESUME_MAX_BYTES, RESUME_ACCEPT } from '../../lib/careersApi';
 import { trackPixel } from '../../lib/pixel';
+import PrivacyConsent from '../ui/PrivacyConsent';
 
 const employmentStatusOptions = ['Employed', 'Unemployed', 'Student', 'Freelancer'];
 
@@ -302,6 +303,7 @@ const ApplicationModal = ({ job, onClose }) => {
                       'Submit Application'
                     )}
                   </motion.button>
+                  <PrivacyConsent action="submitting your application" />
                 </form>
               </>
             )}

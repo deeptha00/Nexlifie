@@ -88,8 +88,11 @@ const Footer = () => (
         </div>
       </div>
 
-      <div className="mt-12 md:mt-14 pt-6 border-t border-white/10 text-xs text-white/30">
-        © {new Date().getFullYear()} Nexlifie. All rights reserved.
+      <div className="mt-12 md:mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-white/30">
+        <span>© {new Date().getFullYear()} Nexlifie. All rights reserved.</span>
+        <Link to="/privacy-policy" className="hover:text-green-400 transition-colors">
+          Privacy Policy
+        </Link>
       </div>
     </div>
   </footer>

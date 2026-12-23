@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, User, Phone, Mail, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { trackPixel } from '../lib/pixel';
+import PrivacyConsent from './ui/PrivacyConsent';
 
 const STORAGE_KEY = 'nexlifie_lead_popup_shown';
 
@@ -200,6 +201,7 @@ const LeadPopup = () => {
                       </>
                     )}
                   </motion.button>
+                  <PrivacyConsent action="sending this enquiry" className="sm:col-span-2" />
                 </form>
               </>
             )}
