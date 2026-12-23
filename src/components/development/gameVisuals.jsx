@@ -662,6 +662,7 @@ export const GameScreen = () => {
             kind="boy"
             anim={status === 'over' ? 'hitSide' : airborne ? 'jumpSide' : turbo ? 'turboRun' : 'run'}
             outline={false}
+            fps={30}
             width={charW}
             className="pointer-events-none absolute bottom-[-22%] left-1/2 -translate-x-1/2"
           />

@@ -9,6 +9,8 @@ import useHolidaySeason from './holiday/useHolidaySeason';
  *   <BrandCharacter kind="girl" outfit="marketing" anim="megaphone" className="w-56" />
  *
  * `festive` puts a Santa hat on the character during the holiday season.
+ * `fps` caps how often the rig redraws (e.g. 30 inside the game, where every
+ * frame counts); omit it for the rig's own every-frame loop.
  */
 let rigPromise;
 const loadRig = () => {
@@ -30,7 +32,7 @@ const loadRig = () => {
   return rigPromise;
 };
 
-const BrandCharacter = ({ kind = 'girl', anim = 'idle', outfit: baseOutfit = null, festive = false, flip = false, width = 420, outline = true, className = '' }) => {
+const BrandCharacter = ({ kind = 'girl', anim = 'idle', outfit: baseOutfit = null, festive = false, fps = 0, flip = false, width = 420, outline = true, className = '' }) => {
   const holiday = useHolidaySeason();
   const outfit = festive && holiday ? (baseOutfit ? `${baseOutfit}+santa` : 'santa') : baseOutfit;
   const host = useRef(null);
@@ -47,7 +49,25 @@ const BrandCharacter = ({ kind = 'girl', anim = 'idle', outfit: baseOutfit = nul
       h.outfit(l.outfit);
       h.flip = l.flip;
       h.play(l.anim);
-      h.start();
+      if (fps > 0) {
+        // Same as the rig's start(), but redraws at most `fps` times a second. Posing the
+        // rig is the costly part of a frame; cartoon motion at 30fps looks the same.
+        h.running = true;
+        h.t0 = performance.now();
+        const interval = 1000 / fps;
+        let last = 0;
+        const tick = (now) => {
+          if (!h.running) return;
+          if (now - last >= interval - 1) {
+            last = now;
+            h.draw((now - h.t0) / 1000, now);
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      } else {
+        h.start();
+      }
       hero.current = h;
     });
     return () => {
@@ -56,7 +76,7 @@ const BrandCharacter = ({ kind = 'girl', anim = 'idle', outfit: baseOutfit = nul
       if (host.current) host.current.innerHTML = '';
       hero.current = null;
     };
-  }, [kind, width, outline]);
+  }, [kind, width, outline, fps]);
 
   useEffect(() => { hero.current?.play(anim); }, [anim]);
   useEffect(() => { hero.current?.outfit(outfit); }, [outfit]);

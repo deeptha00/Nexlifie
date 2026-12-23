@@ -56,7 +56,9 @@ const makeCrystalSprite = (rgb) => {
  * with some crystal snowflakes that turn slowly as they fall, and a gentle
  * wind that shifts over time.
  *
- * pointer-events-none, so it never blocks a click. Pauses while the tab is
+ * pointer-events-none, so it never blocks a click. Sits just above the sticky
+ * header (z-100): underneath it, the header's backdrop blur would have to be
+ * recomputed every frame as the flakes move. Pauses while the tab is
  * hidden, scales the flake count to the screen, and caps the pixel ratio to
  * stay cheap on phones. White on the dark theme; soft blue-grey on the light
  * theme, where white would disappear against the page.
@@ -162,7 +164,7 @@ const Snowfall = () => {
     };
   }, [theme]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[90]" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[101]" />;
 };
 
 export default Snowfall;
