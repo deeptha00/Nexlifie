@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronRight, Activity } from 'lucide-react';
 import heroVideo from '../assets/video.mp4';
 import useHolidaySeason from '../components/holiday/useHolidaySeason';
-import HeroSantaHat from '../components/holiday/HeroSantaHat';
+import HeroHatScene from '../components/holiday/HeroHatScene';
 
 const Hero = () => {
   const { scrollY } = useScroll();
@@ -39,7 +39,7 @@ const Hero = () => {
             {/* The N is its own box so the holiday hat can sit on it; sized in em so it tracks the heading at every breakpoint. */}
             <span className="relative inline-block">
               N
-              {holiday && <HeroSantaHat />}
+              {holiday && <HeroHatScene />}
             </span>
             exlifie
             <div className="absolute -inset-10 md:-inset-20 bg-green-500/10 blur-[60px] md:blur-[140px] -z-10 rounded-full animate-pulse" />
