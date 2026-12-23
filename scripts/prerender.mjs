@@ -14,7 +14,7 @@ const { render, serviceSlugs, jobSlugs } = await import(
   resolve(rootDir, 'dist-ssr/entry-server.js')
 );
 
-const staticRoutes = ['/', '/development', '/media', '/about', '/testimonials', '/clients', '/contact', '/ceo-profile', '/cto-profile', '/careers'];
+const staticRoutes = ['/', '/development', '/media', '/about', '/testimonials', '/clients', '/contact', '/ceo-profile', '/cto-profile', '/careers', '/privacy-policy'];
 const routes = [
   ...staticRoutes,
   ...serviceSlugs.map((slug) => `/services/${slug}`),

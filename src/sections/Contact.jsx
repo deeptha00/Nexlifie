@@ -5,6 +5,7 @@ import { Mail, Phone, MapPin, ArrowRight, User, CheckCircle2 } from 'lucide-reac
 import { fadeUp } from '../lib/motion';
 import { business } from '../lib/siteConfig';
 import { trackPixel } from '../lib/pixel';
+import PrivacyConsent from '../components/ui/PrivacyConsent';
 
 const Contact = ({ headingLevel = 'h2' }) => {
   const Heading = headingLevel;
@@ -182,6 +183,7 @@ const Contact = ({ headingLevel = 'h2' }) => {
                     </>
                   )}
                 </motion.button>
+                <PrivacyConsent action="sending this enquiry" className="sm:col-span-2" />
               </form>
             )}
           </motion.div>
