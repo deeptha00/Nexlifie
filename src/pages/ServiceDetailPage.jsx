@@ -215,7 +215,7 @@ const ServiceDetailPage = () => {
   }, [service]);
 
   if (!service) return (
-    <div className="min-h-screen bg-[var(--bg-dark)] flex items-center justify-center">
+    <div className="min-h-[calc(100vh/var(--page-zoom,1))] bg-[var(--bg-dark)] flex items-center justify-center">
       <div className="text-center">
         <p className="text-[rgb(var(--muted-rgb))] font-mono text-xs mb-4 tracking-widest">SERVICE_NOT_FOUND</p>
         <button onClick={() => navigate(-1)} className="text-green-600 font-mono text-sm">← Go Back</button>
@@ -224,7 +224,7 @@ const ServiceDetailPage = () => {
   );
 
   return (
-    <div ref={containerRef} className="bg-[var(--bg-dark)] text-[var(--secondary)] min-h-screen">
+    <div ref={containerRef} className="bg-[var(--bg-dark)] text-[var(--secondary)] min-h-[calc(100vh/var(--page-zoom,1))]">
       <PageHead
         title={`${service.title} — Nexlifie`}
         description={service.description}

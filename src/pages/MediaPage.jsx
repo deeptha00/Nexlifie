@@ -20,7 +20,7 @@ import MediaWhyNexlifie from '../components/media/MediaWhyNexlifie';
 import MediaCTA from '../components/media/MediaCTA';
 
 const MediaPage = () => (
-  <div className="bg-[var(--bg-dark)] text-[var(--secondary)] min-h-screen selection:bg-green-500/30 selection:text-green-800">
+  <div className="bg-[var(--bg-dark)] text-[var(--secondary)] min-h-[calc(100vh/var(--page-zoom,1))] selection:bg-green-500/30 selection:text-green-800">
     <PageHead
       title="Digital Marketing Agency in Bangalore — Nexlifie Media"
       description="Digital marketing, branding, SEO, video and social media management from a Bengaluru-based team. Nexlifie Media runs campaigns for businesses in Bangalore and worldwide."

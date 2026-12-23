@@ -13,7 +13,7 @@ const facts = [
 const reveal = fadeUp;
 
 const AboutHero = () => (
-  <section className="relative min-h-[86vh] flex items-end overflow-hidden">
+  <section className="relative min-h-[calc(86vh/var(--page-zoom,1))] flex items-end overflow-hidden">
     <div className="absolute inset-0 z-0">
       <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">
         <source src={heroVideo} type="video/mp4" />

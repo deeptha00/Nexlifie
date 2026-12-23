@@ -104,8 +104,10 @@ const Snowfall = () => {
       height = window.innerHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+      // fixed inset-0 already sizes it to the viewport; a px size would be scaled again by the
+      // large-screen page zoom (see index.html).
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
       const target = Math.min(140, Math.round((width * height) / 12500));
       if (flakes.length < target) {
         flakes = flakes.concat(Array.from({ length: target - flakes.length }, () => makeFlake(true)));

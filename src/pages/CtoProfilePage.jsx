@@ -53,7 +53,7 @@ const CtoProfilePage = () => {
   useScopedGoogleFont(FONT_HREF);
 
   return (
-    <div className="cto-profile relative min-h-screen">
+    <div className="cto-profile relative min-h-[calc(100vh/var(--page-zoom,1))]">
       <PageHead
         title="Deeptha A | CTO & Co-Founder, Nexlifie"
         description="Deeptha A is a Software Developer and CTO & Co-Founder at Nexlifie, building web, mobile, AI, gaming and cloud products."

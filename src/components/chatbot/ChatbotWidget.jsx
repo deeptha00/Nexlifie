@@ -146,7 +146,7 @@ const ChatbotWidget = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-[156px] right-4 left-4 md:left-auto md:bottom-[200px] md:right-10 z-[105] md:w-[380px] max-w-[420px] mx-auto md:mx-0 h-[min(560px,70vh)] rounded-3xl border border-[rgb(var(--ink-rgb)/12%)] bg-[var(--bg-dark)] shadow-[var(--shadow-soft)] flex flex-col overflow-hidden"
+            className="fixed bottom-[156px] right-4 left-4 md:left-auto md:bottom-[200px] md:right-10 z-[105] md:w-[380px] max-w-[420px] mx-auto md:mx-0 h-[min(560px,calc(70vh/var(--page-zoom,1)))] rounded-3xl border border-[rgb(var(--ink-rgb)/12%)] bg-[var(--bg-dark)] shadow-[var(--shadow-soft)] flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[rgb(var(--ink-rgb)/10%)] bg-[#111111] text-white shrink-0">

@@ -55,7 +55,7 @@ const CeoProfilePage = () => {
   useScopedGoogleFont(FONT_HREF);
 
   return (
-    <div className="ceo-profile relative min-h-screen">
+    <div className="ceo-profile relative min-h-[calc(100vh/var(--page-zoom,1))]">
       <PageHead
         title="Muhammad Mubashir T | Founder & CEO, Nexlifie"
         description="Muhammad Mubashir T — Founder & CEO of Nexlifie. AI, Cybersecurity, Digital Transformation & marketing (Nexlifie Media) for startups, clinics, salons and service brands."

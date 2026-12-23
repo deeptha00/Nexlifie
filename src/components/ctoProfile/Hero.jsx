@@ -21,7 +21,7 @@ export default function Hero() {
       <div className="cto-grid-bg absolute inset-0 pointer-events-none" />
       <div className="absolute -top-32 left-[-10%] w-[640px] h-[640px] rounded-full bg-[rgb(var(--cto-accent-rgb)/7%)] blur-[120px] pointer-events-none" />
 
-      <div className="cto-wrap relative grid lg:grid-cols-[1.15fr_0.85fr] gap-14 lg:gap-20 items-center py-16 md:py-24 lg:min-h-[calc(100vh-4rem)]">
+      <div className="cto-wrap relative grid lg:grid-cols-[1.15fr_0.85fr] gap-14 lg:gap-20 items-center py-16 md:py-24 lg:min-h-[calc(100vh/var(--page-zoom,1)_-_4rem)]">
         <div>
           <motion.p {...up(0.05)} className="cto-kicker">CTO &amp; Co-Founder — {profile.company}</motion.p>
           <motion.h1 {...up(0.15)} className="mt-6 text-5xl sm:text-7xl lg:text-[6.5rem] leading-[0.98] font-bold">

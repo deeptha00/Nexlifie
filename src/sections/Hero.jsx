@@ -13,7 +13,7 @@ const Hero = () => {
   const holiday = useHolidaySeason();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-16">
+    <section className="relative min-h-[calc(100vh/var(--page-zoom,1))] flex items-center justify-center overflow-hidden pt-20 pb-16">
       {/* Background Video */}
       <div className="absolute inset-0 z-0">
         <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">

@@ -86,6 +86,21 @@
     </noscript>
     <!-- End Meta Pixel -->
 
+    <!-- Large screens: scale the whole page up from the 1440px design (like browser zoom), set before
+         paint so nothing jumps. --page-zoom lets viewport-height sections divide it back out. -->
+    <script type="text/javascript">
+      (function() {
+        var root = document.documentElement;
+        function fit() {
+          var w = window.innerWidth;
+          var k = w > 1440 ? Math.min(w / 1440, 1.8) : 1;
+          root.style.zoom = k === 1 ? '' : String(k);
+          root.style.setProperty('--page-zoom', String(k));
+        }
+        fit();
+        window.addEventListener('resize', fit);
+      })();
+    </script>
     <!-- Set theme before paint to avoid a flash of the wrong theme -->
     <script type="text/javascript">
       (function() {

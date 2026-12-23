@@ -130,7 +130,7 @@ const ApplicationModal = ({ job, onClose }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-2xl max-h-[88vh] rounded-[28px] border border-[#111111]/10 bg-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col"
+            className="relative w-full max-w-2xl max-h-[calc(88vh/var(--page-zoom,1))] rounded-[28px] border border-[#111111]/10 bg-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col"
           >
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-green-600 via-green-400 to-green-600 z-10" />
 

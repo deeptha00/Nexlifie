@@ -6,7 +6,7 @@ import BrandCharacter from '../components/BrandCharacter';
 
 const NotFoundPage = () => (
   <PageLayout title="Page Not Found — Nexlifie" description="The page you're looking for doesn't exist or has moved." noindex>
-    <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden px-6 py-24">
+    <section className="relative min-h-[calc(80vh/var(--page-zoom,1))] flex items-center justify-center overflow-hidden px-6 py-24">
       <div className="absolute inset-0 digital-grid-system mask-radial opacity-20 pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] bg-green-500/10 blur-[120px] rounded-full pointer-events-none" />
 
