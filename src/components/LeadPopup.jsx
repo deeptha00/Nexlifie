@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, User, Phone, Mail, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { X, User, Phone, Mail, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { trackPixel } from '../lib/pixel';
 import PrivacyConsent from './ui/PrivacyConsent';
 import { holidayConfetti } from './holiday/confetti';
@@ -119,7 +119,6 @@ const LeadPopup = () => {
             ) : (
               <>
                 <div className="relative inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full bg-green-600/8 border border-green-600/15">
-                  <Sparkles size={13} className="text-green-600" />
                   <span className="text-[10px] font-mono tracking-[0.25em] text-green-700 uppercase">
                     Get in touch
                   </span>

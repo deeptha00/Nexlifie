@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ChevronRight, Sparkles, Activity } from 'lucide-react';
+import { ChevronRight, Activity } from 'lucide-react';
 import heroVideo from '../assets/video.mp4';
 import useHolidaySeason from '../components/holiday/useHolidaySeason';
 import HeroSantaHat from '../components/holiday/HeroSantaHat';
@@ -46,7 +46,7 @@ const Hero = () => {
           </h1>
 
           <p className="text-[10px] sm:text-xs md:text-2xl font-mono text-green-400 tracking-[0.3em] sm:tracking-[0.8em] uppercase flex justify-center items-center gap-3 sm:gap-6 mb-10 md:mb-16 neon-glow-text">
-            Innovate <Sparkles className="w-3 h-3 sm:w-5 sm:h-5" /> Build <Activity className="w-3 h-3 sm:w-5 sm:h-5" /> Grow
+            Innovate Build <Activity className="w-3 h-3 sm:w-5 sm:h-5" /> Grow
           </p>
 
           <p className="max-w-4xl mx-auto text-base sm:text-lg md:text-2xl text-white/50 mb-10 md:mb-20 font-light leading-relaxed tracking-wider px-4">
