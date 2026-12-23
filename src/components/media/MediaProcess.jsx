@@ -2,29 +2,37 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { fadeUp, staggerParent, staggerItem } from '../../lib/motion';
+import step1 from '../../assets/Media/step1.svg';
+import step2 from '../../assets/Media/step2.svg';
+import step3 from '../../assets/Media/step3.svg';
+import step4 from '../../assets/Media/step4.svg';
 
 const steps = [
   {
     index: '01',
     title: 'We learn the business',
+    image: step1,
     desc: 'Your customers, your margins, what has already been tried. No plan is worth anything without this part.',
     yours: 'You get: an honest read on where the opportunity actually is.',
   },
   {
     index: '02',
     title: 'We write the plan',
+    image: step2,
     desc: 'Which channels, in what order, with what budget split and what we are aiming at — agreed before anything is built.',
     yours: 'You get: the strategy in writing, not in a meeting.',
   },
   {
     index: '03',
     title: 'We build and launch',
+    image: step3,
     desc: 'Brand, content, video and campaigns produced in-house, with reporting set up before anything goes live.',
     yours: 'You get: work live, and the ability to see what it does.',
   },
   {
     index: '04',
     title: 'We report and adjust',
+    image: step4,
     desc: 'What ran, what it cost, what came back, and what changes next. Then we do it again, better.',
     yours: 'You get: a clear picture every cycle — no guessing.',
   },
@@ -53,6 +61,7 @@ const MediaProcess = () => (
         {steps.map((step) => (
           <motion.div key={step.title} variants={staggerItem} className="group relative pr-8 last:pr-0">
             <span className="block w-3 h-3 rounded-full bg-green-600 mb-6 relative z-10 ring-4 ring-[var(--bg-dark)] group-hover:scale-125 transition-transform duration-300" />
+            <img src={step.image} alt="" loading="lazy" className="mb-5 mr-8 aspect-[4/3] w-[calc(100%-2rem)] rounded-xl border border-[rgb(var(--ink-rgb)/12%)] object-cover" />
             <span className="font-mono text-xs text-[rgb(var(--ink-rgb)/40%)] tracking-widest">{step.index}</span>
             <h3 className="font-heading text-xl lg:text-2xl font-semibold text-[var(--secondary)] mt-2 mb-3">{step.title}</h3>
             <p className="text-sm text-[rgb(var(--ink-rgb)/55%)] leading-relaxed pr-4 mb-4">{step.desc}</p>
@@ -69,6 +78,7 @@ const MediaProcess = () => (
             variants={staggerItem}
             className="border-t border-[rgb(var(--ink-rgb)/12%)] py-7 first:border-t-0 first:pt-0"
           >
+            <img src={step.image} alt="" loading="lazy" className="mb-4 aspect-[16/9] w-full rounded-xl border border-[rgb(var(--ink-rgb)/12%)] object-cover" />
             <div className="flex items-baseline gap-3 mb-2">
               <span className="font-mono text-xs text-green-600 tracking-widest">{step.index}</span>
               <h3 className="font-heading text-xl font-semibold text-[var(--secondary)]">{step.title}</h3>

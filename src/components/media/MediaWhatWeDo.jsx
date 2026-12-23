@@ -1,7 +1,14 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Search, Target, Sparkles, Video, Clapperboard, Users, Share2 } from 'lucide-react';
+import { ArrowUpRight, Search, Target, Palette, Video, Clapperboard, Users, Share2 } from 'lucide-react';
 import { fadeUp, staggerParent, staggerItem } from '../../lib/motion';
+import imgDigital from '../../assets/Media/Sections/DigitalMarketing.jpg';
+import imgBranding from '../../assets/Media/Sections/Branding.jpg';
+import imgSeo from '../../assets/Media/Sections/Seo.jpg';
+import imgSocial from '../../assets/Media/Sections/SMM.jpg';
+import imgVideo from '../../assets/Media/Sections/VideoProduction.jpg';
+import imgAivideo from '../../assets/Media/Sections/AIVideo.jpg';
+import imgInfluencer from '../../assets/Media/Sections/InfluencerMarketing.jpg';
 
 /**
  * The seven services Nexlifie Media actually offers. Copy leads with the
@@ -13,6 +20,7 @@ const services = [
     index: '01',
     icon: Target,
     name: 'Digital Marketing',
+    image: imgDigital,
     outcome: 'Campaigns judged on enquiries, not impressions.',
     description:
       'Paid and organic run together against one goal — qualified demand — with the numbers reported back in language you can act on.',
@@ -23,8 +31,9 @@ const services = [
   },
   {
     index: '02',
-    icon: Sparkles,
+    icon: Palette,
     name: 'Branding',
+    image: imgBranding,
     outcome: 'Look like the obvious choice — the company and the founder.',
     description:
       'When two businesses offer the same thing, the more credible one wins. We build that credibility for the company, and for the person in front of it.',
@@ -37,6 +46,7 @@ const services = [
     index: '03',
     icon: Search,
     name: 'SEO',
+    image: imgSeo,
     outcome: 'Be the result they click when they are already searching.',
     description: 'The highest-intent traffic you will ever get — earned, not rented.',
     items: ['Technical & on-page SEO', 'Keyword & content strategy', 'Local search visibility'],
@@ -47,6 +57,7 @@ const services = [
     index: '04',
     icon: Share2,
     name: 'Social Media Management',
+    image: imgSocial,
     outcome: 'A feed that stays active, on-brand and worth following.',
     description: 'Planned, produced and published on a schedule — without you chasing anyone for a post.',
     items: ['Content calendars & publishing', 'Platform-native creative', 'Community management'],
@@ -57,6 +68,7 @@ const services = [
     index: '05',
     icon: Clapperboard,
     name: 'Video Production',
+    image: imgVideo,
     outcome: 'Video that sells the thing, not just shows it.',
     description: 'Scripted, shot and edited in-house, built for where it will actually be watched.',
     items: ['Brand & product films', 'Ads, reels & shorts', 'Shoot, edit and deliver'],
@@ -67,6 +79,7 @@ const services = [
     index: '06',
     icon: Video,
     name: 'AI Videos',
+    image: imgAivideo,
     outcome: 'Video volume without a studio behind it.',
     description:
       'AI production lets us turn out more video, faster and cheaper than a shoot — ideal for testing hooks, scaling ads and keeping a channel fed.',
@@ -78,6 +91,7 @@ const services = [
     index: '07',
     icon: Users,
     name: 'Influencer Marketing',
+    image: imgInfluencer,
     outcome: 'Borrow the trust you have not had time to build.',
     description:
       'The right creator puts you in front of an audience that already listens to them — matched, briefed and managed end to end.',
@@ -92,8 +106,11 @@ const ServiceCard = ({ service }) => {
   return (
     <motion.div
       variants={staggerItem}
-      className={`group relative ${service.span} rounded-2xl border border-[rgb(var(--ink-rgb)/12%)] bg-[rgb(var(--ink-rgb)/2%)] p-6 md:p-8 flex flex-col hover:border-green-600/40 hover:-translate-y-1 transition-all duration-500`}
+      className={`group relative ${service.span} rounded-2xl border border-[rgb(var(--ink-rgb)/12%)] bg-[rgb(var(--ink-rgb)/2%)] p-6 md:p-8 flex flex-col overflow-hidden hover:border-green-600/40 hover:-translate-y-1 transition-all duration-500`}
     >
+      <div className="-mx-6 -mt-6 mb-6 md:-mx-8 md:-mt-8 aspect-[16/8] overflow-hidden border-b border-[rgb(var(--ink-rgb)/10%)]">
+        <img src={service.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      </div>
       <div className="flex items-center gap-3 mb-5">
         <span className="w-9 h-9 rounded-xl bg-green-600/10 border border-green-600/20 flex items-center justify-center shrink-0 group-hover:bg-green-600 transition-colors duration-300">
           <Icon size={16} className="text-green-700 group-hover:text-white transition-colors duration-300" />

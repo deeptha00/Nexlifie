@@ -1,65 +1,102 @@
 import { motion } from 'framer-motion';
-import { fadeUp, fadeUpScale } from '../../lib/motion';
-import { CampaignDashboard, ContentCalendarBoard, ReelPlayer, SocialGrid } from './visuals';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { fadeUp } from '../../lib/motion';
+import feedImg from '../../assets/Media/feed.jpg';
+import funnelImg from '../../assets/Media/funnel.jpg';
+import reelImg from '../../assets/Media/reel.jpg';
 
 /**
- * What the seven services actually produce, shown rather than described.
- * Every number inside the mockups is placeholder UI geometry — nothing here
- * claims a result.
+ * Three full-width panels that stack over each other as you scroll. Each one
+ * carries a purely typographic device for what it describes — a scrolling
+ * column of feed, a narrowing funnel, a play button with a progress line.
+ * No invented creatives or numbers; copy comes from the real services.
  */
-const Caption = ({ kind, job }) => (
-  <div className="mb-3">
-    <span className="font-mono text-[10px] tracking-[0.2em] text-green-600">{kind}</span>
-    <p className="text-sm text-[rgb(var(--ink-rgb)/60%)] mt-1.5 leading-snug">{job}</p>
+
+const PANELS = [
+  {
+    n: '01', word: 'A feed,', service: 'Social Media Management',
+    line: 'Active, on-brand and worth following.',
+    points: ['Content calendars & publishing', 'Platform-native creative', 'Community management'],
+    bg: 5, img: feedImg,
+  },
+  {
+    n: '02', word: 'a funnel,', service: 'Digital Marketing',
+    line: 'Judged on enquiries, not impressions.',
+    points: ['Performance advertising', 'Full-funnel campaign strategy', 'Performance reporting'],
+    bg: 9, img: funnelImg,
+  },
+  {
+    n: '03', word: 'a reel.', service: 'Video Production & AI Videos',
+    line: 'Video that sells the thing, not just shows it.',
+    points: ['Ads, reels & shorts', 'Shoot, edit and deliver', 'AI video at volume'],
+    bg: 13, img: reelImg,
+  },
+];
+
+const Panel = ({ n, word, service, line, points, bg, img }, i) => (
+  <div
+    key={n}
+    className="sticky rounded-t-[28px] border-t border-[rgb(var(--ink-rgb)/18%)] bg-[var(--panel)] text-[var(--secondary)] shadow-[0_-18px_40px_-20px_rgba(0,0,0,0.5)]"
+    style={{ top: `${76 + i * 18}px`, '--panel': `color-mix(in srgb, var(--secondary) ${bg}%, var(--bg-dark))` }}
+  >
+    <div className="mx-auto grid max-w-[1440px] gap-8 px-6 py-10 md:grid-cols-12 md:items-stretch md:gap-10 md:px-10 md:py-12">
+      <div className="flex flex-col justify-between md:col-span-7">
+        <div className="flex items-center gap-4 font-mono text-[11px] font-bold tracking-[0.25em]">
+          <span className="text-green-500">{n} / 03</span>
+          <span className="h-px flex-1 bg-current opacity-20" />
+          <span className="opacity-70">{service.toUpperCase()}</span>
+        </div>
+        <h3 className="my-4 font-heading text-[64px] font-black leading-[0.9] tracking-tighter sm:text-[96px] lg:text-[140px]">
+          {word}
+        </h3>
+        <div>
+          <p className="max-w-lg text-xl font-semibold leading-snug md:text-2xl">{line}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {points.map((p) => (
+              <li key={p} className="rounded-full border border-[rgb(var(--ink-rgb)/30%)] px-4 py-1.5 text-xs font-medium md:text-sm">
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="h-[240px] overflow-hidden rounded-2xl border border-[rgb(var(--ink-rgb)/15%)] md:col-span-5 md:h-[440px]">
+        <img src={img} alt="" loading="lazy" className="h-full w-full object-cover" />
+      </div>
+    </div>
   </div>
 );
 
 const MediaShowcase = () => (
-  <section className="bg-[var(--bg-dark)] py-20 md:py-32">
+  <section className="bg-[var(--bg-dark)] pt-20 md:pt-32">
     <div className="mx-auto max-w-[1440px] px-6 md:px-10">
-      <motion.div {...fadeUp(0)} className="max-w-2xl mb-14 md:mb-16">
-        <div className="flex items-center gap-3 mb-6">
-          <span className="w-6 h-[1px] bg-green-600" />
-          <span className="text-[11px] font-mono tracking-[0.3em] text-[rgb(var(--ink-rgb)/50%)]">WHAT IT LOOKS LIKE</span>
+      <motion.div {...fadeUp(0)} className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
+        <div>
+          <p className="mb-5 font-mono text-[11px] tracking-[0.3em] text-[rgb(var(--ink-rgb)/50%)]">WHAT IT LOOKS LIKE</p>
+          <h2 className="font-heading text-3xl font-semibold tracking-tight text-[var(--secondary)] sm:text-5xl md:text-6xl">
+            Not a strategy deck.
+          </h2>
         </div>
-        <h2 className="font-heading text-4xl sm:text-5xl md:text-[56px] leading-[1.08] font-semibold tracking-tight text-[var(--secondary)] mb-6 text-balance">
-          Not a strategy deck.<br />A feed, a funnel, a reel.
-        </h2>
-        <p className="text-[rgb(var(--ink-rgb)/55%)] text-base md:text-lg font-light leading-relaxed max-w-xl">
+        <p className="max-w-sm text-base leading-relaxed text-[rgb(var(--ink-rgb)/60%)]">
           This is the actual shape of the work — the screens your customers see and the
           dashboard you check on a Monday morning.
         </p>
       </motion.div>
+    </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-7">
-        <motion.div {...fadeUpScale(0)} className="lg:col-span-4 flex flex-col">
-          <Caption kind="SOCIAL" job="A feed built to be followed, not just posted to." />
-          <div className="flex-1 flex items-center justify-center">
-            <SocialGrid className="w-full max-w-[280px]" />
-          </div>
-        </motion.div>
+    <div>{PANELS.map((p, i) => Panel(p, i))}</div>
 
-        <div className="lg:col-span-8 flex flex-col gap-8 lg:gap-7">
-          <motion.div {...fadeUpScale(0.08)}>
-            <Caption kind="PERFORMANCE" job="Every campaign judged on cost per lead, not likes." />
-            <CampaignDashboard />
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 sm:gap-7">
-            <motion.div {...fadeUpScale(0.14)} className="sm:col-span-7 flex flex-col">
-              <Caption kind="CONTENT CALENDAR" job="Planned weeks out — never a scramble on Monday." />
-              <div className="flex-1 flex items-center">
-                <ContentCalendarBoard className="w-full" />
-              </div>
-            </motion.div>
-            <motion.div {...fadeUpScale(0.2)} className="sm:col-span-5 flex flex-col">
-              <Caption kind="VIDEO & AI VIDEO" job="Built for the scroll, not the boardroom." />
-              <div className="flex-1 flex items-center justify-center">
-                <ReelPlayer className="w-full max-w-[240px]" />
-              </div>
-            </motion.div>
-          </div>
-        </div>
+    <div className="relative bg-[var(--bg-dark)] pb-20 md:pb-28">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-5 border-t border-[rgb(var(--ink-rgb)/15%)] px-6 pt-10 md:px-10">
+        <p className="font-heading text-xl font-medium text-[var(--secondary)] md:text-3xl">Which one is your business missing?</p>
+        <Link
+          to="/contact"
+          className="group inline-flex items-center gap-2 bg-green-500 px-7 py-4 text-sm font-bold text-[#0b0b0b] transition-transform hover:-translate-y-0.5"
+        >
+          Tell us your goal
+          <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+        </Link>
       </div>
     </div>
   </section>

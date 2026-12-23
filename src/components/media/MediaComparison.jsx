@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Check, Minus, X } from 'lucide-react';
-import { fadeUp, staggerParent, staggerItem } from '../../lib/motion';
+import { EASE, fadeUp, staggerParent, staggerItem } from '../../lib/motion';
 
 /* 'yes' | 'partial' | 'no' — keep this honest; a rigged table reads as a rigged table. */
 const rows = [
@@ -65,78 +65,129 @@ const Mark = ({ state, highlight }) => {
 };
 
 const columns = [
-  { key: 'freelancer', label: 'Freelancer' },
-  { key: 'agency', label: 'Typical agency' },
-  { key: 'nexlifie', label: 'Nexlifie Media', highlight: true },
+  {
+    key: 'freelancer',
+    label: 'Freelancer',
+    verdict: 'Cheap — until it is not.',
+    note: 'Great for one task. Gets stretched when you need five.',
+  },
+  {
+    key: 'agency',
+    label: 'Typical agency',
+    verdict: 'Polished — and slow.',
+    note: 'Big process, layers of handoffs, and a retainer to match.',
+  },
+  {
+    key: 'nexlifie',
+    label: 'Nexlifie Media',
+    verdict: 'Senior, fast, accountable.',
+    note: 'One team that plans, produces, runs and reports.',
+    highlight: true,
+  },
 ];
 
+const points = { yes: 1, partial: 0.5, no: 0 };
+const scoreOf = (key) => rows.reduce((sum, r) => sum + points[r[key]], 0);
+
+const ScoreBar = ({ score, highlight }) => (
+  <div className="flex gap-1.5" aria-label={`${score} out of ${rows.length}`}>
+    {rows.map((_, i) => {
+      const fill = Math.max(0, Math.min(1, score - i));
+      return (
+        <span key={i} className="relative h-1.5 flex-1 rounded-full bg-white/10 overflow-hidden">
+          <motion.span
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: fill }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.7, delay: 0.3 + i * 0.1, ease: EASE }}
+            style={{ transformOrigin: 'left' }}
+            className={`absolute inset-0 rounded-full ${highlight ? 'bg-green-500' : 'bg-white/45'}`}
+          />
+        </span>
+      );
+    })}
+  </div>
+);
+
 const MediaComparison = () => (
-  <section className="bg-[#111111] text-[#F7F8F6] py-20 md:py-32">
-    <div className="mx-auto max-w-[1440px] px-6 md:px-10">
-      <motion.div {...fadeUp(0)} className="max-w-2xl mb-14 md:mb-16">
+  <section className="relative overflow-hidden bg-[#111111] text-[#F7F8F6] py-20 md:py-32">
+    <div className="pointer-events-none absolute left-1/2 top-[38%] h-[520px] w-[520px] translate-x-[-10%] rounded-full bg-green-500/[0.07] blur-[120px]" />
+    <div className="relative mx-auto max-w-[1440px] px-6 md:px-10">
+      <motion.div {...fadeUp(0)} className="max-w-3xl mb-14 md:mb-16">
         <div className="flex items-center gap-3 mb-6">
           <span className="w-6 h-[1px] bg-green-500" />
           <span className="text-[11px] font-mono tracking-[0.3em] text-white/40">HONEST COMPARISON</span>
         </div>
-        <h2 className="font-heading text-4xl sm:text-5xl md:text-[56px] leading-[1.08] font-semibold tracking-tight mb-6 text-balance">
-          Freelancers are cheap.<br />Agencies are slow.
+        <h2 className="font-heading text-4xl sm:text-5xl md:text-[64px] leading-[1.04] font-semibold tracking-tight mb-6 text-balance">
+          <span className="text-white/35 line-through decoration-white/25 decoration-2">Freelancers are cheap.</span>
+          <br />
+          <span className="text-white/35 line-through decoration-white/25 decoration-2">Agencies are slow.</span>
+          <br />
+          <span className="text-green-500">We are neither.</span>
         </h2>
         <p className="text-white/50 text-base md:text-lg font-light leading-relaxed max-w-xl">
           Both work for some businesses — we will tell you if yours is one of them.
-          Here is where we are genuinely different.
+          Here is the scorecard, marked honestly.
         </p>
       </motion.div>
 
-      {/* Desktop table */}
-      <motion.div {...staggerParent(0.05)} className="hidden md:block max-w-5xl">
-        <div className="grid grid-cols-12 items-end pb-5 border-b border-white/15">
-          <span className="col-span-6 text-[11px] font-mono tracking-[0.2em] text-white/30">WHAT MATTERS</span>
-          {columns.map((c) => (
-            <span
+      <motion.div {...staggerParent(0.12)} className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+        {columns.map((c) => {
+          const score = scoreOf(c.key);
+          return (
+            <motion.div
               key={c.key}
-              className={`col-span-2 text-center text-xs font-semibold tracking-wide ${c.highlight ? 'text-green-500' : 'text-white/40'}`}
+              variants={staggerItem}
+              whileHover={{ y: -6, transition: { duration: 0.3, ease: EASE } }}
+              className={
+                c.highlight
+                  ? 'relative rounded-3xl p-7 md:p-8 bg-gradient-to-b from-green-500/[0.14] to-white/[0.03] border border-green-500/50 shadow-[0_30px_80px_-30px_rgba(34,197,94,0.45)] lg:-mt-4 lg:mb-0'
+                  : 'relative rounded-3xl p-7 md:p-8 bg-white/[0.03] border border-white/10'
+              }
             >
-              {c.label}
-            </span>
-          ))}
-        </div>
-        {rows.map((row) => (
-          <motion.div
-            key={row.criterion}
-            variants={staggerItem}
-            className="grid grid-cols-12 items-center py-5 border-b border-white/[0.08] hover:bg-white/[0.02] transition-colors duration-300"
-          >
-            <span className="col-span-6 text-[15px] text-white/75 pr-8">{row.criterion}</span>
-            {columns.map((c) => (
-              <span key={c.key} className="col-span-2 flex justify-center">
-                <Mark state={row[c.key]} highlight={c.highlight} />
-              </span>
-            ))}
-          </motion.div>
-        ))}
-      </motion.div>
-
-      {/* Mobile — one card per criterion */}
-      <motion.div {...staggerParent(0.05)} className="md:hidden">
-        {rows.map((row) => (
-          <motion.div key={row.criterion} variants={staggerItem} className="border-t border-white/12 py-6">
-            <p className="text-[15px] text-white/80 leading-snug mb-4">{row.criterion}</p>
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
-              {columns.map((c) => (
-                <span key={c.key} className="inline-flex items-center gap-2">
-                  <Mark state={row[c.key]} highlight={c.highlight} />
-                  <span className={`text-xs ${c.highlight ? 'text-green-500 font-semibold' : 'text-white/40'}`}>{c.label}</span>
+              {c.highlight && (
+                <span className="absolute -top-3 left-7 rounded-full bg-green-500 px-3 py-1 text-[10px] font-mono font-bold tracking-[0.2em] text-[#111111]">
+                  THE DIFFERENCE
                 </span>
-              ))}
-            </div>
-          </motion.div>
-        ))}
+              )}
+
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div>
+                  <p className={`text-xs font-mono tracking-[0.2em] mb-2 ${c.highlight ? 'text-green-500' : 'text-white/40'}`}>
+                    {c.label.toUpperCase()}
+                  </p>
+                  <p className="font-heading text-2xl leading-tight font-semibold">{c.verdict}</p>
+                </div>
+                <div className="text-right shrink-0">
+                  <span className={`font-heading text-5xl font-black leading-none ${c.highlight ? 'text-green-500' : 'text-white/30'}`}>
+                    {Number.isInteger(score) ? score : score.toFixed(1)}
+                  </span>
+                  <span className="block text-[10px] font-mono tracking-wider text-white/30 mt-1">OF {rows.length}</span>
+                </div>
+              </div>
+
+              <ScoreBar score={score} highlight={c.highlight} />
+              <p className="text-sm text-white/45 leading-relaxed mt-5 mb-6">{c.note}</p>
+
+              <ul className="border-t border-white/10">
+                {rows.map((row) => (
+                  <li key={row.criterion} className="flex items-center gap-3.5 py-3.5 border-b border-white/[0.07] last:border-b-0">
+                    <Mark state={row[c.key]} highlight={c.highlight} />
+                    <span className={`text-[14px] leading-snug ${row[c.key] === 'yes' ? 'text-white/80' : 'text-white/40'}`}>
+                      {row.criterion}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          );
+        })}
       </motion.div>
 
       <motion.div {...fadeUp(0.1, 16)} className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-10 text-[11px] font-mono tracking-wider text-white/30">
-        <span className="inline-flex items-center gap-2"><Mark state="yes" /> Consistently</span>
-        <span className="inline-flex items-center gap-2"><Mark state="partial" /> Depends who you hire</span>
-        <span className="inline-flex items-center gap-2"><Mark state="no" /> Rarely</span>
+        <span className="inline-flex items-center gap-2"><Mark state="yes" /> Consistently (1 pt)</span>
+        <span className="inline-flex items-center gap-2"><Mark state="partial" /> Depends who you hire (½ pt)</span>
+        <span className="inline-flex items-center gap-2"><Mark state="no" /> Rarely (0)</span>
       </motion.div>
     </div>
   </section>

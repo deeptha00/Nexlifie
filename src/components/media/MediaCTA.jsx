@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail } from 'lucide-react';
 import { fadeUp } from '../../lib/motion';
+import BrandCharacter from '../BrandCharacter';
 import WhatsAppIcon from '../ui/WhatsAppIcon';
 
 const MotionLink = motion(Link);
@@ -69,6 +70,10 @@ const MediaCTA = () => (
             Not sure which package fits, or whether you need one at all? Ask anyway —
             we would rather point you somewhere useful than sell you something you do not need.
           </p>
+          <div className="mt-8 hidden items-end justify-center gap-4 border-b border-white/10 md:flex">
+            <BrandCharacter kind="boy" anim="thumbs" width={150} className="pointer-events-none w-[150px]" />
+            <BrandCharacter kind="girl" outfit="marketing" anim="wave" width={150} className="pointer-events-none w-[150px]" />
+          </div>
         </motion.div>
       </div>
     </div>

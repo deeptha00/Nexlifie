@@ -13,9 +13,9 @@ import trainifie from '../../assets/Logos/trainifie_logo.png';
 const brands = [
   { name: 'Kriyora', logo: kriyora },
   { name: 'Epic Verse', logo: epicverse },
-  { name: 'RR Ventures', logo: rrventures },
-  { name: 'Eyeluxe', logo: eyeluxe },
-  { name: 'Trainifie', logo: trainifie, scale: 2.2 },
+  { name: 'RR Ventures', logo: rrventures, scale: 1.5 },
+  { name: 'Eyeluxe', logo: eyeluxe, scale: 1.8 },
+  { name: 'Trainifie', logo: trainifie, scale: 1.7 },
 ];
 
 const testimonials = [
@@ -70,13 +70,13 @@ const MediaProof = () => (
           <motion.div
             key={brand.name}
             variants={staggerItem}
-            className="group rounded-2xl border border-[rgb(var(--ink-rgb)/12%)] bg-[rgb(var(--ink-rgb)/2%)] aspect-[3/2] flex items-center justify-center p-6 overflow-hidden hover:border-green-600/40 hover:bg-[rgb(var(--ink-rgb)/4%)] transition-all duration-500"
+            className="group rounded-2xl border border-[rgb(var(--ink-rgb)/12%)] bg-[rgb(var(--ink-rgb)/2%)] aspect-[3/2] flex items-center justify-center p-4 overflow-hidden hover:border-green-600/40 hover:bg-[rgb(var(--ink-rgb)/4%)] transition-all duration-500"
           >
             <img
               src={brand.logo}
               alt={brand.name}
               loading="lazy"
-              className="max-h-10 md:max-h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+              className="max-h-16 md:max-h-20 max-w-full w-auto object-contain transition-transform duration-500 group-hover:scale-105"
               style={brand.scale ? { transform: `scale(${brand.scale})` } : {}}
             />
           </motion.div>

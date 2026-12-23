@@ -41,9 +41,9 @@ const MediaTrustStrip = () => (
     <div className="mx-auto max-w-[1440px] px-6 md:px-10">
       <motion.p
         {...fadeUp(0, 12)}
-        className="text-[11px] font-mono tracking-[0.3em] text-[rgb(var(--ink-rgb)/40%)] mb-8"
+        className="text-sm text-[rgb(var(--ink-rgb)/55%)] mb-10"
       >
-        THE BRANDS ALREADY WORKING WITH US
+        Brands already working with us
       </motion.p>
     </div>
 
@@ -51,9 +51,9 @@ const MediaTrustStrip = () => (
       <div className="absolute inset-y-0 left-0 w-16 md:w-40 bg-gradient-to-r from-[var(--bg-dark)] to-transparent z-10 pointer-events-none" />
       <div className="absolute inset-y-0 right-0 w-16 md:w-40 bg-gradient-to-l from-[var(--bg-dark)] to-transparent z-10 pointer-events-none" />
       <div className="relative flex overflow-hidden">
-        <div className="flex items-center gap-10 md:gap-16 w-max pr-10 md:pr-16 animate-marquee-reverse hover:[animation-play-state:paused]">
+        <div className="flex items-center gap-14 md:gap-24 w-max pr-14 md:pr-24 animate-marquee-reverse hover:[animation-play-state:paused]">
           {marqueeClients.map((client, i) => (
-            <div key={i} className="shrink-0 h-8 md:h-10 flex items-center transition-transform duration-300 hover:scale-110">
+            <div key={i} className="shrink-0 h-14 md:h-20 flex items-center transition-opacity duration-300 hover:opacity-80">
               <img
                 src={client.logo}
                 alt={client.name}

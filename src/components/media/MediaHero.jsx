@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { fadeUp } from '../../lib/motion';
+import BrandCharacter from '../BrandCharacter';
 import { highlights, systemIncludes } from '../../data/mediaOffer';
 
 const reveal = fadeUp;
@@ -9,8 +10,8 @@ const MotionLink = motion(Link);
 
 const MediaHero = () => (
   <section className="relative bg-[var(--bg-dark)] overflow-hidden">
-    <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 pt-16 pb-16 md:pt-24 md:pb-24">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+    <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 pt-10 pb-16 md:pt-12 md:pb-20">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
         {/* Pitch */}
         <div className="lg:col-span-7">
           <motion.div {...reveal(0)} className="flex items-center gap-3 mb-7">
@@ -64,7 +65,14 @@ const MediaHero = () => (
         </div>
 
         {/* What working with us actually looks like */}
-        <motion.div {...reveal(0.25, 32)} className="lg:col-span-5">
+        <motion.div {...reveal(0.25, 32)} className="relative lg:col-span-5 lg:pt-[210px]">
+          <BrandCharacter
+            kind="girl"
+            outfit="marketing"
+            anim="megaphone"
+            width={170}
+            className="pointer-events-none absolute right-8 top-0 z-10 hidden w-[170px] lg:block"
+          />
           <div className="relative rounded-3xl bg-[#111111] text-[#F7F8F6] p-7 md:p-9 overflow-hidden shadow-[var(--shadow-soft)]">
             <span className="absolute -top-6 -right-4 font-heading text-[150px] font-black text-white/[0.04] leading-none select-none pointer-events-none">
               SEEN

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight, Check, Clapperboard, Search, Share2, Sparkles, Target, Users, Video,
+  ArrowRight, Check, Clapperboard, Search, Share2, Palette, Target, Users, Video,
 } from 'lucide-react';
 import { fadeUp } from '../../lib/motion';
 
@@ -14,14 +14,23 @@ import { fadeUp } from '../../lib/motion';
  * enquiry that lands in the inbox is already scoped.
  */
 const channels = [
-  { key: 'Digital Marketing', icon: Target },
-  { key: 'SEO', icon: Search },
-  { key: 'Social Media Management', icon: Share2 },
-  { key: 'Branding', icon: Sparkles },
-  { key: 'Video Production', icon: Clapperboard },
-  { key: 'AI Videos', icon: Video },
-  { key: 'Influencer Marketing', icon: Users },
+  { key: 'Digital Marketing', icon: Target, hint: 'Paid + performance' },
+  { key: 'SEO', icon: Search, hint: 'Be found on Google' },
+  { key: 'Social Media Management', icon: Share2, hint: 'Show up daily' },
+  { key: 'Branding', icon: Palette, hint: 'Look unmistakable' },
+  { key: 'Video Production', icon: Clapperboard, hint: 'Shot and edited' },
+  { key: 'AI Videos', icon: Video, hint: 'Fast, scalable video' },
+  { key: 'Influencer Marketing', icon: Users, hint: 'Borrowed trust' },
 ];
+
+const presets = [
+  { label: 'Local business', picks: ['SEO', 'Social Media Management'] },
+  { label: 'New brand launch', picks: ['Branding', 'Video Production', 'Social Media Management', 'Digital Marketing'] },
+  { label: 'Scale what works', picks: ['Digital Marketing', 'SEO', 'Social Media Management', 'AI Videos', 'Influencer Marketing'] },
+];
+
+const tiers = ['Starter', 'Growth', 'Scale'];
+const tierIndex = (count) => (count === 0 ? -1 : count <= 2 ? 0 : count <= 4 ? 1 : 2);
 
 const tierFor = (count) => {
   if (count === 0) return null;
@@ -45,15 +54,27 @@ const MediaStackBuilder = () => {
   }, [selected]);
 
   return (
-    <section id="stack-builder" className="bg-[#111111] text-[#F7F8F6] py-20 md:py-32">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-10">
+    <section id="stack-builder" className="relative overflow-hidden bg-[#111111] text-[#F7F8F6] py-20 md:py-32">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
+          backgroundSize: '56px 56px',
+          maskImage: 'radial-gradient(ellipse 70% 60% at 70% 55%, #000, transparent)',
+          WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 70% 55%, #000, transparent)',
+        }}
+      />
+      <div aria-hidden className="pointer-events-none absolute right-[-10%] top-[30%] h-[480px] w-[480px] rounded-full bg-green-500/[0.08] blur-[120px]" />
+      <div className="relative mx-auto max-w-[1440px] px-6 md:px-10">
         <motion.div {...fadeUp(0)} className="max-w-2xl mb-12 md:mb-16">
           <div className="flex items-center gap-3 mb-6">
             <span className="w-6 h-[1px] bg-green-500" />
-            <span className="text-[11px] font-mono tracking-[0.3em] text-white/40">TRY IT</span>
+            <span className="text-[11px] font-mono tracking-[0.3em] text-white/40">TRY IT · 30 SECONDS</span>
           </div>
-          <h2 className="font-heading text-4xl sm:text-5xl md:text-[56px] leading-[1.08] font-semibold tracking-tight mb-6 text-balance">
-            Build your growth stack.
+          <h2 className="font-heading text-4xl sm:text-5xl md:text-[64px] leading-[1.04] font-semibold tracking-tight mb-6 text-balance">
+            Stack it up.<br />
+            <span className="text-green-500">Watch growth build.</span>
           </h2>
           <p className="text-white/50 text-base md:text-lg font-light leading-relaxed max-w-xl">
             Pick what your business needs right now. We'll show you how it comes together —
@@ -61,28 +82,80 @@ const MediaStackBuilder = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <motion.div {...fadeUp(0.05)} className="rounded-[28px] border border-white/10 bg-white/[0.025] backdrop-blur-sm overflow-hidden shadow-[0_40px_100px_-40px_rgba(0,0,0,0.8)]">
+          <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-5 py-3.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+            <span className="ml-3 font-mono text-[11px] tracking-[0.15em] text-white/30">growth-stack.builder</span>
+            <button
+              type="button"
+              onClick={() => setSelected([])}
+              disabled={!selected.length}
+              className="ml-auto font-mono text-[11px] tracking-[0.15em] text-white/40 hover:text-green-500 disabled:opacity-0 transition"
+            >
+              RESET
+            </button>
+          </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Chips */}
-          <motion.div {...fadeUp(0.05)} className="lg:col-span-7">
-            <div className="flex flex-wrap gap-2.5 md:gap-3">
-              {channels.map(({ key, icon: Icon }) => {
+          <div className="lg:col-span-7 p-6 md:p-9 lg:border-r border-white/10">
+            <div className="mb-7">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-white/35 mb-3">01 · QUICK START</p>
+              <div className="flex flex-wrap gap-2">
+                {presets.map((pr) => {
+                  const on = pr.picks.length === selected.length && pr.picks.every((k) => selected.includes(k));
+                  return (
+                    <button
+                      key={pr.label}
+                      type="button"
+                      onClick={() => setSelected(pr.picks)}
+                      className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                        on ? 'border-green-500 bg-green-500 text-[#111111]' : 'border-white/15 text-white/60 hover:border-green-500/60 hover:text-white'
+                      }`}
+                    >
+                      {pr.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <p className="font-mono text-[10px] tracking-[0.2em] text-white/35 mb-3">02 · OR PICK YOUR OWN</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {channels.map(({ key, icon: Icon, hint }) => {
                 const active = selected.includes(key);
+                const order = selected.indexOf(key) + 1;
                 return (
-                  <button
+                  <motion.button
                     key={key}
                     type="button"
                     onClick={() => toggle(key)}
                     aria-pressed={active}
-                    className={`group inline-flex items-center gap-2.5 rounded-2xl border px-4 py-3 md:px-5 md:py-3.5 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 ${
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.97 }}
+                    className={`group relative flex items-center gap-4 rounded-2xl border p-4 md:p-5 text-left transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 ${
                       active
-                        ? 'border-green-500 bg-green-500 text-[#111111]'
-                        : 'border-white/15 bg-white/[0.03] text-white/70 hover:border-white/30 hover:bg-white/[0.06]'
+                        ? 'border-green-500 bg-green-500/[0.12]'
+                        : 'border-white/12 bg-white/[0.03] hover:border-white/30 hover:bg-white/[0.06]'
                     }`}
                   >
-                    <Icon size={15} className={active ? 'text-[#111111]' : 'text-white/40 group-hover:text-white/60'} />
-                    {key}
-                    {active && <Check size={14} strokeWidth={3} className="text-[#111111]" />}
-                  </button>
+                    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${
+                      active ? 'bg-green-500 text-[#111111]' : 'bg-white/[0.06] text-white/50 group-hover:text-white/80'
+                    }`}>
+                      <Icon size={19} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-white/90 leading-snug">{key}</span>
+                      <span className="block text-xs text-white/40 mt-0.5">{hint}</span>
+                    </span>
+                    <span className={`absolute right-3.5 top-3.5 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-mono font-bold transition-all duration-300 ${
+                      active ? 'bg-green-500 text-[#111111] scale-100' : 'border border-dashed border-white/20 text-transparent scale-90'
+                    }`}>
+                      {active ? order : '+'}
+                    </span>
+                  </motion.button>
                 );
               })}
             </div>
@@ -92,44 +165,55 @@ const MediaStackBuilder = () => {
                 ? 'Nothing selected yet — pick at least one channel.'
                 : `${selected.length} channel${selected.length > 1 ? 's' : ''} selected.`}
             </p>
-          </motion.div>
+          </div>
 
           {/* Live stack + recommendation */}
-          <motion.div {...fadeUp(0.1)} className="lg:col-span-5">
-            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-7">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-white/35 mb-5">YOUR STACK</p>
+          <div className="lg:col-span-5 bg-black/20">
+            <div className="p-6 md:p-9 lg:sticky lg:top-24">
+              <div className="flex items-center justify-between mb-5">
+                <p className="font-mono text-[10px] tracking-[0.2em] text-white/35">03 · YOUR STACK</p>
+                <p className="font-mono text-[10px] tracking-[0.2em] text-green-500">{selected.length}/{channels.length} LAYERS</p>
+              </div>
 
-              <div className="min-h-[92px] flex flex-col gap-2 mb-6">
-                <AnimatePresence mode="popLayout">
-                  {selected.length === 0 ? (
-                    <motion.p
-                      key="empty"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="text-sm text-white/30 italic"
-                    >
-                      Your selected channels will stack up here.
-                    </motion.p>
-                  ) : (
-                    selected.map((key, i) => (
-                      <motion.div
-                        key={key}
-                        layout
-                        initial={{ opacity: 0, x: -12 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: 12 }}
-                        transition={{ duration: 0.25 }}
-                        className="flex items-center gap-3 rounded-xl bg-white/[0.05] border border-white/10 px-3.5 py-2.5"
-                      >
-                        <span className="font-mono text-[10px] text-green-500 shrink-0">
-                          {String(i + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-sm font-medium text-white/80">{key}</span>
-                      </motion.div>
-                    ))
-                  )}
-                </AnimatePresence>
+              {/* The tower: layers build upward from the base */}
+              <div className="relative flex flex-col-reverse gap-1.5 mb-6 rounded-2xl bg-white/[0.02] p-3">
+                {channels.map((_, i) => {
+                  const key = selected[i];
+                  const heat = 0.25 + (i / (channels.length - 1)) * 0.75;
+                  return (
+                    <div key={i} className="relative h-9">
+                      <div className="absolute inset-0 rounded-xl border border-dashed border-white/10" />
+                      <AnimatePresence>
+                        {key && (
+                          <motion.div
+                            key={key}
+                            initial={{ opacity: 0, y: -28, scale: 0.96 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.96 }}
+                            transition={{ type: 'spring', stiffness: 380, damping: 26 }}
+                            style={{ backgroundColor: `rgba(34,197,94,${heat * 0.9})` }}
+                            className="absolute inset-0 flex items-center gap-3 rounded-xl px-3.5 shadow-[0_8px_24px_-10px_rgba(34,197,94,0.6)]"
+                          >
+                            <span className="font-mono text-[10px] font-bold text-[#111111]/60">{String(i + 1).padStart(2, '0')}</span>
+                            <span className="truncate text-sm font-semibold text-[#111111]">{key}</span>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Starting-point ladder */}
+              <div className="grid grid-cols-3 gap-1.5 mb-3">
+                {tiers.map((t, i) => (
+                  <div key={t} className="text-center">
+                    <div className={`h-1.5 rounded-full transition-colors duration-500 ${i <= tierIndex(selected.length) ? 'bg-green-500' : 'bg-white/10'}`} />
+                    <span className={`mt-2 block text-[10px] font-mono tracking-[0.18em] transition-colors duration-500 ${i === tierIndex(selected.length) ? 'text-green-500' : 'text-white/25'}`}>
+                      {t.toUpperCase()}
+                    </span>
+                  </div>
+                ))}
               </div>
 
               <div className="rounded-2xl bg-green-500/10 border border-green-500/25 p-4 md:p-5">
@@ -175,8 +259,9 @@ const MediaStackBuilder = () => {
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
+        </motion.div>
       </div>
     </section>
   );
