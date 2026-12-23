@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" width="440" height="400">
+  <!-- Santa hat, drawn to match the character art: flat fills, #2E2327 outline. Tip flops to the right. -->
+  <path d="M70 318 C88 196 160 74 282 46 C352 30 408 72 406 152 L384 156 C380 114 352 98 326 106 C330 192 350 256 376 318 Z"
+        fill="#E5484D" stroke="#2E2327" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M110 300 C126 214 178 124 262 86" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.28"/>
+  <path d="M326 106 C312 98 296 74 282 46" fill="none" stroke="#2E2327" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+  <path d="M326 106 C330 192 350 256 376 318 L300 318 C290 250 300 170 326 106 Z" fill="#B8323A" opacity="0.55"/>
+  <rect x="30" y="286" width="380" height="84" rx="42" fill="#FFF7EE" stroke="#2E2327" stroke-width="6"/>
+  <path d="M78 314 q14 -10 28 0 M150 336 q14 -10 28 0 M232 312 q14 -10 28 0 M310 334 q14 -10 28 0"
+        fill="none" stroke="#2E2327" stroke-width="3.5" stroke-linecap="round" opacity="0.22"/>
+  <circle cx="396" cy="170" r="38" fill="#FFF7EE" stroke="#2E2327" stroke-width="6"/>
+  <path d="M380 160 q8 -8 18 -4" fill="none" stroke="#2E2327" stroke-width="3.5" stroke-linecap="round" opacity="0.22"/>
+</svg>

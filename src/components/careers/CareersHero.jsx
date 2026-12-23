@@ -1,12 +1,28 @@
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import { fadeUp } from '../../lib/motion';
+import BrandCharacter from '../BrandCharacter';
 
 const CareersHero = () => (
   <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden border-b border-[rgb(var(--ink-rgb)/10%)]">
     <div className="absolute inset-0 digital-grid-system mask-radial opacity-20 pointer-events-none" />
     <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[640px] h-[640px] bg-green-500/8 blur-[140px] rounded-full pointer-events-none" />
 
+    <BrandCharacter
+      festive
+      kind="boy"
+      anim="wave"
+      width={150}
+      className="pointer-events-none absolute bottom-0 left-6 hidden w-[150px] xl:left-20 xl:block"
+    />
+    <BrandCharacter
+      festive
+      kind="girl"
+      outfit="hr"
+      anim="stamp"
+      width={190}
+      className="pointer-events-none absolute bottom-0 right-6 hidden w-[190px] xl:right-20 xl:block"
+    />
     <div className="relative mx-auto max-w-[1320px] px-6 md:px-10 text-center">
       <motion.div {...fadeUp(0)} className="inline-flex items-center gap-3 mb-6 justify-center">
         <span className="w-6 h-[1px] bg-green-600" />
