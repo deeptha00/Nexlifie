@@ -7,6 +7,7 @@ import LinkedInIcon from './icons/LinkedInIcon';
 import InstagramIcon from './icons/InstagramIcon';
 import { contact, profile, contactOptions } from '../../data/ceoProfileContent';
 import { useIsFinePointer, usePrefersReducedMotion } from './useMediaQuery';
+import { pageZoom } from '../../lib/pageZoom';
 
 /**
  * A "magnetic" pill button: on fine-pointer devices it nudges slightly
@@ -28,8 +29,9 @@ function MagneticCta({ children }) {
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    x.set((event.clientX - rect.left - rect.width / 2) * 0.3);
-    y.set((event.clientY - rect.top - rect.height / 2) * 0.3);
+    const z = pageZoom(); // the transform is in page px, which large-screen zoom scales again
+    x.set(((event.clientX - rect.left - rect.width / 2) * 0.3) / z);
+    y.set(((event.clientY - rect.top - rect.height / 2) * 0.3) / z);
   };
 
   const handlePointerLeave = () => {

@@ -1,10 +1,13 @@
+import { pageZoom } from '../../lib/pageZoom';
+
 /** Card with a cursor-following glow (CSS vars set on pointer move). */
 export default function SpotlightCard({ children, className = '', glow = 'rgba(47,221,143,0.22)' }) {
   const onMove = (event) => {
     const el = event.currentTarget;
     const rect = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    el.style.setProperty('--my', `${event.clientY - rect.top}px`);
+    const z = pageZoom(); // on-screen px -> page px, so the glow stays under the cursor on zoomed large screens
+    el.style.setProperty('--mx', `${(event.clientX - rect.left) / z}px`);
+    el.style.setProperty('--my', `${(event.clientY - rect.top) / z}px`);
   };
   return (
     <div onPointerMove={onMove} className={`group relative overflow-hidden ${className}`}>
