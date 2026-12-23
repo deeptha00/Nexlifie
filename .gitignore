@@ -28,3 +28,6 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# Apps Script CLI project link (local to whoever deployed)
+.clasp.json

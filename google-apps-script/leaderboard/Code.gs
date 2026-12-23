@@ -9,8 +9,9 @@
  *   POST { action: 'score', name, score, stars, level }
  *                      -> { status: 'success', entries: [...] }
  *
- * SETUP: Project Settings > Script properties > add SHEET_ID (the id of an
- * empty Google Sheet). The "Scores" tab and its header row are created on the
+ * SETUP: bind this script to a Google Sheet (Extensions > Apps Script, or
+ * `clasp create-script --type sheets`), or set a SHEET_ID script property to
+ * use another Sheet. The "Scores" tab and its header row are created on the
  * first request.
  */
 
@@ -21,6 +22,11 @@ const MAX_SCORE = 100000; // anything above this is not a real run
 const MAX_STARS = 500;
 const MAX_LEVEL = 200;
 const CACHE_KEY = 'runner_top_v1';
+
+/** Run once from the editor (select "setup" > Run) to authorize the script and create the Scores tab. */
+function setup() {
+  sheet_();
+}
 
 function doGet(e) {
   const action = e && e.parameter && e.parameter.action;
@@ -98,8 +104,9 @@ function cleanName_(raw) {
 }
 
 function sheet_() {
+  // A SHEET_ID script property wins; otherwise use the Sheet this script is bound to.
   const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
-  const ss = SpreadsheetApp.openById(id);
+  const ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
