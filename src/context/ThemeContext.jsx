@@ -1,6 +1,14 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react';
 
 const ThemeContext = createContext(null);
+
+/* false while hydrating (and on the server), true on every client render after.
+   Pages are prerendered with the dark theme, so components must render 'dark'
+   during hydration or React throws a hydration mismatch (#418) for visitors on
+   the light theme. The page colours are already right before then: index.html
+   sets data-theme from localStorage before first paint. */
+const noopSubscribe = () => () => {};
+const useHydrated = () => useSyncExternalStore(noopSubscribe, () => true, () => false);
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
@@ -19,9 +27,11 @@ export const ThemeProvider = ({ children }) => {
   }, [theme]);
 
   const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  const hydrated = useHydrated();
+  const renderedTheme = hydrated ? theme : 'dark';
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme: renderedTheme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

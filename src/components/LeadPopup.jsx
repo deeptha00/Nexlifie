@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X, User, Phone, Mail, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { trackPixel } from '../lib/pixel';
 import PrivacyConsent from './ui/PrivacyConsent';
+import { holidayConfetti } from './holiday/confetti';
 
 const STORAGE_KEY = 'nexlifie_lead_popup_shown';
 
@@ -50,6 +51,7 @@ const LeadPopup = () => {
     }
     trackPixel('Lead', { content_name: 'Lead Popup' });
     setStatus('SUCCESS');
+    holidayConfetti();
   };
 
   const inputClass = (invalid) =>

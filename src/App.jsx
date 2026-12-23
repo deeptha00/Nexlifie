@@ -3,6 +3,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import AppRoutes from './AppRoutes';
 import ScrollToTop from './components/ScrollToTop';
 import LeadPopup from './components/LeadPopup';
+import HolidayEffects from './components/holiday/HolidayEffects';
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
         <ScrollToTop />
         <AppRoutes />
         <LeadPopup />
+        <HolidayEffects />
       </BrowserRouter>
     </ThemeProvider>
   );

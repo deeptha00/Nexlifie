@@ -2,12 +2,15 @@ import { useNavigate } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronRight, Sparkles, Activity } from 'lucide-react';
 import heroVideo from '../assets/video.mp4';
+import useHolidaySeason from '../components/holiday/useHolidaySeason';
+import HeroSantaHat from '../components/holiday/HeroSantaHat';
 
 const Hero = () => {
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 800], [0, -200]);
   const opacity = useTransform(scrollY, [0, 500], [1, 0]);
   const navigate = useNavigate();
+  const holiday = useHolidaySeason();
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-16">
@@ -33,7 +36,12 @@ const Hero = () => {
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <h1 className="text-4xl xs:text-5xl sm:text-7xl md:text-9xl lg:text-[180px] xl:text-[220px] font-black leading-[1.1] md:leading-[0.8] tracking-tighter mb-8 md:mb-12 text-white font-heading relative inline-block break-words max-w-full">
-            Nexlifie
+            {/* The N is its own box so the holiday hat can sit on it; sized in em so it tracks the heading at every breakpoint. */}
+            <span className="relative inline-block">
+              N
+              {holiday && <HeroSantaHat />}
+            </span>
+            exlifie
             <div className="absolute -inset-10 md:-inset-20 bg-green-500/10 blur-[60px] md:blur-[140px] -z-10 rounded-full animate-pulse" />
           </h1>
 
@@ -58,7 +66,7 @@ const Hero = () => {
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.05, border: "1px solid #00ff88" }}
-              className="w-full sm:w-auto px-10 md:px-16 py-5 md:py-7 glass-cinematic border-white/10 text-white font-black uppercase tracking-[0.4em] text-[10px] md:text-[13px] rounded-xl md:rounded-3xl flex items-center justify-center gap-5 group"
+              className="w-full sm:w-auto px-10 md:px-16 py-5 md:py-7 bg-white/[0.04] backdrop-blur-xl border border-white/15 shadow-[0_8px_40px_rgba(0,0,0,0.6)] text-white font-black uppercase tracking-[0.4em] text-[10px] md:text-[13px] rounded-xl md:rounded-3xl flex items-center justify-center gap-5 group"
               onClick={() => navigate('/media')}
             >
               Nexlifie Media <ChevronRight size={20} className="group-hover:translate-x-2 transition-transform" />
@@ -71,12 +79,12 @@ const Hero = () => {
       <motion.div
         animate={{ y: [0, -40, 0], rotate: [0, 5, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-        className="absolute bottom-20 right-[15%] w-64 h-64 glass-card-3d border-white/10 rounded-3xl opacity-20 hidden lg:block"
+        className="absolute bottom-20 right-[15%] w-64 h-64 bg-gradient-to-br from-white/[0.06] to-white/[0.01] border border-white/15 rounded-3xl opacity-20 hidden lg:block"
       />
       <motion.div
         animate={{ y: [0, 40, 0], rotate: [0, -5, 0] }}
         transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-        className="absolute top-20 left-[15%] w-48 h-48 glass-card-3d border-green-500/10 rounded-full opacity-10 hidden lg:block"
+        className="absolute top-20 left-[15%] w-48 h-48 bg-gradient-to-br from-white/[0.06] to-white/[0.01] border border-green-500/10 rounded-full opacity-10 hidden lg:block"
       />
     </section>
   );

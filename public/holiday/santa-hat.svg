@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360">
+  <!-- Realistic Santa hat for the hero wordmark (HeroSantaHat.jsx): velvet body with rim light, fabric grain and folds; plush fur from noise + diffuse lighting. -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0.2" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#E02A36"/>
+      <stop offset="0.38" stop-color="#C0121E"/>
+      <stop offset="0.75" stop-color="#8C0A14"/>
+      <stop offset="1" stop-color="#5A040A"/>
+    </linearGradient>
+    <linearGradient id="flop" x1="0.3" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#E2303C"/>
+      <stop offset="0.55" stop-color="#B3111C"/>
+      <stop offset="1" stop-color="#6E060D"/>
+    </linearGradient>
+    <linearGradient id="furBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#F4F1EC"/>
+      <stop offset="1" stop-color="#B9B0A4"/>
+    </linearGradient>
+    <radialGradient id="furPom" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#F1EDE7"/>
+      <stop offset="1" stop-color="#ADA397"/>
+    </radialGradient>
+    <clipPath id="bodyClip"><path id="bodyPath" d="M128 272 C132 210 156 150 196 112 C214 96 238 88 258 96 C292 112 318 180 336 272 Z"/></clipPath>
+    <clipPath id="flopClip"><path id="flopPath" d="M262 98 C236 70 192 66 158 86 C126 104 104 140 94 196 L118 204 C126 160 144 132 168 118 C196 102 228 106 252 124 Z"/></clipPath>
+    <filter id="blur6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 0.55"/>
+    </filter>
+    <filter id="fur" x="-12%" y="-25%" width="124%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="3" result="n1"/>
+      <feDisplacementMap in="SourceGraphic" in2="n1" scale="9" xChannelSelector="R" yChannelSelector="G" result="fuzzy"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed="11" result="bump"/>
+      <feDiffuseLighting in="bump" surfaceScale="1.5" diffuseConstant="1.12" lighting-color="#FFFFFF" result="lit">
+        <feDistantLight azimuth="235" elevation="58"/>
+      </feDiffuseLighting>
+      <feComposite in="lit" in2="fuzzy" operator="in" result="litFur"/>
+      <feBlend in="fuzzy" in2="litFur" mode="multiply" result="plush"/>
+      <feComposite in="plush" in2="fuzzy" operator="arithmetic" k1="0" k2="0.7" k3="0.3" k4="0"/>
+    </filter>
+    <filter id="cast" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="3" dy="10" stdDeviation="8" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#cast)">
+    <!-- crown body -->
+    <use href="#bodyPath" fill="url(#body)"/>
+    <g clip-path="url(#bodyClip)">
+      <rect x="100" y="60" width="260" height="240" filter="url(#grain)" opacity="0.5"/>
+      <!-- soft sheen down the lit side -->
+      <ellipse cx="176" cy="196" rx="26" ry="70" fill="#FF8C92" opacity="0.28" filter="url(#blur6)" transform="rotate(12 176 196)"/>
+      <!-- velvet rim light on the left silhouette -->
+      <path d="M128 272 C132 210 156 150 196 112" stroke="#FF7C84" stroke-width="9" fill="none" opacity="0.55" filter="url(#blur3)"/>
+      <!-- shadow cast by the flopped tip onto the crown -->
+      <path d="M170 120 C200 104 232 108 256 128 C260 150 250 160 236 158 C214 146 190 142 168 148 Z" fill="#2A0005" opacity="0.55" filter="url(#blur6)"/>
+      <!-- fabric folds -->
+      <path d="M236 132 C258 170 272 220 280 272" stroke="#3E0207" stroke-width="16" fill="none" opacity="0.35" filter="url(#blur6)"/>
+      <path d="M196 160 C204 196 206 232 202 272" stroke="#3E0207" stroke-width="10" fill="none" opacity="0.25" filter="url(#blur6)"/>
+      <path d="M214 150 C224 190 228 230 228 272" stroke="#FF8088" stroke-width="5" fill="none" opacity="0.18" filter="url(#blur3)"/>
+      <!-- occlusion just above the fur band -->
+      <rect x="110" y="246" width="240" height="30" fill="#1E0003" opacity="0.6" filter="url(#blur6)"/>
+    </g>
+
+    <!-- the flopped tip, folding over and hanging down the side -->
+    <use href="#flopPath" fill="url(#flop)"/>
+    <g clip-path="url(#flopClip)">
+      <rect x="80" y="50" width="200" height="170" filter="url(#grain)" opacity="0.5"/>
+      <path d="M252 96 C224 76 186 76 158 92 C132 108 114 138 104 186" stroke="#FF8A91" stroke-width="7" fill="none" opacity="0.45" filter="url(#blur3)"/>
+      <!-- crease where it folds over the crown -->
+      <path d="M256 122 C232 108 200 106 172 118" stroke="#2A0005" stroke-width="12" fill="none" opacity="0.55" filter="url(#blur6)"/>
+      <!-- underside in shadow -->
+      <path d="M118 204 C126 160 144 132 168 118" stroke="#2A0005" stroke-width="12" fill="none" opacity="0.4" filter="url(#blur6)"/>
+    </g>
+
+    <!-- pom-pom -->
+    <ellipse cx="102" cy="226" rx="24" ry="6" fill="#000" opacity="0.25" filter="url(#blur3)"/>
+    <circle cx="104" cy="214" r="30" fill="url(#furPom)" filter="url(#fur)"/>
+
+    <!-- fur band, curving round the corner of the letter -->
+    <path d="M108 262 Q230 236 352 262 Q368 268 366 292 Q364 314 348 316 Q230 344 112 316 Q96 312 94 290 Q94 268 108 262 Z"
+          fill="url(#furBand)" filter="url(#fur)"/>
+    <path d="M116 308 Q230 334 344 308" stroke="#8F857A" stroke-width="10" fill="none" opacity="0.35" filter="url(#blur6)"/>
+    <path d="M124 270 Q230 250 336 270" stroke="#FFFFFF" stroke-width="8" fill="none" opacity="0.7" filter="url(#blur3)"/>
+  </g>
+</svg>
