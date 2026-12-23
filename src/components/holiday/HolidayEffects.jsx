@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PartyPopper, Snowflake, TreePine, X } from 'lucide-react';
 import Snowfall from './Snowfall';
-import { isHolidaySeason, nextNewYear, seasonKey } from '../../lib/season';
+import { isHolidaySeason, seasonKey } from '../../lib/season';
 
 const SNOW_KEY = 'nexlifie-snow';
 const dismissKey = () => `nexlifie-holiday-card-${seasonKey()}`;
@@ -14,18 +14,8 @@ const write = (key, value) => {
   try { localStorage.setItem(key, value); } catch { /* ignore */ }
 };
 
-const countdownParts = (ms) => {
-  const totalMinutes = Math.max(0, Math.floor(ms / 60000));
-  return {
-    d: Math.floor(totalMinutes / 1440),
-    h: Math.floor((totalMinutes % 1440) / 60),
-    m: totalMinutes % 60,
-  };
-};
-
 /**
- * HolidayEffects — the seasonal layer: snowfall plus a small greeting card with
- * a New Year countdown. Everything is decided after mount, in the browser: the
+ * HolidayEffects — the seasonal layer: snowfall plus a small greeting card. Everything is decided after mount, in the browser: the
  * pages are prerendered at build time, so a date check during SSR would bake
  * in the build date and cause a hydration mismatch.
  */
@@ -68,8 +58,6 @@ const HolidayEffects = () => {
   };
 
   const isNewYear = now.getMonth() === 0;
-  const target = nextNewYear(now);
-  const { d, h, m } = countdownParts(target - now);
   const isChristmasWeek = now.getMonth() === 11 && now.getDate() <= 26;
 
   const title = isNewYear
@@ -109,9 +97,11 @@ const HolidayEffects = () => {
                 <span className="sm:hidden">{shortTitle}</span>
                 <span className="hidden sm:inline">{title}</span>
               </p>
-              <p className="text-[11px] font-mono tracking-wide text-[rgb(var(--muted-rgb))] mt-1 whitespace-nowrap">
-                {isNewYear ? 'Wishing you a year of growth.' : `${target.getFullYear()} in ${d}d ${h}h ${m}m`}
-              </p>
+              {isNewYear && (
+                <p className="text-[11px] font-mono tracking-wide text-[rgb(var(--muted-rgb))] mt-1 whitespace-nowrap">
+                  Wishing you a year of growth.
+                </p>
+              )}
             </div>
             <button
               type="button"

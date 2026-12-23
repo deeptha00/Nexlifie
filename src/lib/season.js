@@ -17,9 +17,6 @@ export const isHolidaySeason = (now = new Date()) => {
   return (month === 11 && day >= 15) || (month === 0 && day <= 7);
 };
 
-/** Midnight on the coming 1 January, local time. */
-export const nextNewYear = (now = new Date()) => new Date(now.getFullYear() + 1, 0, 1);
-
 /** Identifies the current season, e.g. "2026-27", so a dismissal lasts only one season. */
 export const seasonKey = (now = new Date()) => {
   const startYear = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
