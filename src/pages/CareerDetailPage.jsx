@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Briefcase, Clock, MapPin, Users } from 'lucide-r
 import PageLayout from '../components/PageLayout';
 import { breadcrumbList } from '../lib/seo';
 import { fadeUp } from '../lib/motion';
-import { getJobById } from '../data/careers';
+import { getJobById, applicationsLeftLabel } from '../data/careers';
 import { fetchJobStatus } from '../lib/careersApi';
 import ApplicationModal from '../components/careers/ApplicationModal';
 import { trackPixel } from '../lib/pixel';
@@ -48,7 +48,7 @@ const CareerDetailPage = () => {
     { icon: Briefcase, label: job.employmentType },
     { icon: Clock, label: job.experience },
     { icon: MapPin, label: `${job.location} · ${job.workMode}` },
-    { icon: Users, label: `${remaining}/${job.maxApplicants} spots left` },
+    { icon: Users, label: applicationsLeftLabel(remaining) },
   ];
 
   return (

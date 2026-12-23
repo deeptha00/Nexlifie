@@ -1,19 +1,21 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Briefcase, MapPin, Clock, Users, ArrowUpRight } from 'lucide-react';
+import { applicationsLeftLabel } from '../../data/careers';
 
 const metaItems = (job, remaining) => [
   { icon: Briefcase, label: job.employmentType },
   { icon: Clock, label: job.experience },
   { icon: MapPin, label: `${job.location} · ${job.workMode}` },
-  { icon: Users, label: `${remaining}/${job.maxApplicants} spots left` },
+  { icon: Users, label: applicationsLeftLabel(remaining) },
 ];
 
 /**
  * isClosed combines the static `status` flag from careers.js with the live,
  * server-verified count from Apps Script — either one can close a job.
  * appliedCount is the live count of applications already received for this
- * job (from the same Apps Script source), used to show spots remaining.
+ * job (from the same Apps Script source), used to show how many more applications
+ * the role will accept.
  */
 const JobCard = ({ job, isClosed, appliedCount = 0, onApply, index = 0 }) => {
   const remaining = Math.max(job.maxApplicants - appliedCount, 0);

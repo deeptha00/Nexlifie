@@ -151,3 +151,13 @@ export const getOpenJobs = () => jobOpenings.filter((job) => job.status === 'ope
 export const getJobById = (id) => jobOpenings.find((job) => job.id === id);
 
 export const jobSlugs = jobOpenings.map((job) => job.id);
+
+/**
+ * Label for the application cap. maxApplicants limits how many applications a
+ * role accepts; it is not the number of open positions, so never word it as
+ * "spots" or "slots".
+ */
+export const applicationsLeftLabel = (remaining) => {
+  if (remaining <= 0) return 'No longer accepting applications';
+  return `Accepting ${remaining} more application${remaining === 1 ? '' : 's'}`;
+};

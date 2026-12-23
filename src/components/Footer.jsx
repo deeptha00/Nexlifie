@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Linkedin } from 'lucide-react';
-import { MapPin } from 'lucide-react';
+import { MapPin, ShieldCheck } from 'lucide-react';
 import WhatsAppIcon from './ui/WhatsAppIcon';
 import { business } from '../lib/siteConfig';
 
@@ -90,7 +90,11 @@ const Footer = () => (
 
       <div className="mt-12 md:mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-white/30">
         <span>© {new Date().getFullYear()} Nexlifie. All rights reserved.</span>
-        <Link to="/privacy-policy" className="hover:text-green-400 transition-colors">
+        <Link
+          to="/privacy-policy"
+          className="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-white/60 hover:text-green-400 hover:border-green-400/40 transition-colors"
+        >
+          <ShieldCheck size={13} />
           Privacy Policy
         </Link>
       </div>
