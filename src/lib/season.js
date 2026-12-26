@@ -1,7 +1,7 @@
 /**
  * Holiday season window — the festive layer turns itself on and off by date,
  * in the visitor's own timezone, so nobody has to remember to remove it.
- * Active from 15 December to 7 January inclusive.
+ * Active from 15 December to 25 December inclusive (Christmas only), every year.
  *
  * Add ?holiday=1 to any URL to preview it outside the season (and ?holiday=0
  * to hide it inside the season).
@@ -14,7 +14,7 @@ export const isHolidaySeason = (now = new Date()) => {
   }
   const month = now.getMonth(); // 0 = Jan, 11 = Dec
   const day = now.getDate();
-  return (month === 11 && day >= 15) || (month === 0 && day <= 7);
+  return month === 11 && day >= 15 && day <= 25;
 };
 
 /** Identifies the current season, e.g. "2026-27", so a dismissal lasts only one season. */
